@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glass Skin Secrets | Korean Skincare Favorites</title>
+  <meta name="description" content="Discover trending Korean skincare products for hydration, glow, and smoother-looking skin. Explore top picks for your glass skin routine." />
+  <style>
+    :root {
+      --bg: #fffaf8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #e96f92;
+      --primary-dark: #d6577d;
+      --card: #ffffff;
+      --accent: #fff0f5;
+      --border: #f2d9e2;
+      --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fffaf8 0%, #fff 35%, #fff6f9 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span { color: var(--primary); }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px rgba(233, 111, 146, 0.2);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.06;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #fff 0%, #fff3f7 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hero-card .image {
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe5ee, #fff8fb);
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 24px;
+      border: 1px dashed var(--border);
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: 1.03rem;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .benefit {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      min-height: 210px;
+      background: linear-gradient(135deg, #ffe8f0, #fffdfd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      background: var(--accent);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .product-content h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+    }
+
+    .product-content p {
+      color: var(--muted);
+      margin: 0 0 14px;
+      flex-grow: 1;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+
+    .checklist li {
+      margin-bottom: 8px;
+      color: #374151;
+      font-size: 0.96rem;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .quote {
+      font-size: 1.14rem;
+      font-style: italic;
+      color: #374151;
+      margin: 0 0 16px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review small {
+      color: var(--muted);
+      display: block;
+      margin-top: 10px;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #ffe8f0 0%, #fff 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      text-align: center;
+    }
+
+    .note {
+      background: #fff8fb;
+      border: 1px dashed var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 20px;
+    }
+
+    footer {
+      padding: 36px 0 52px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .results,
+      .story,
+      .products,
+      .review-grid,
+      .benefits {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .hero { padding-top: 46px; }
+      .hero-grid,
+      .results,
+      .story,
+      .products,
+      .review-grid,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 2.2rem; }
+      .cta-banner { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Korean<span>Glow</span> Secrets</div>
+      <nav class="nav">
+        <a href="#top-picks">Top Picks</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#shop-now" class="btn btn-primary">Shop Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Trending K-Beauty Routine Picks</div>
+          <h1>Discover the Korean Skincare Products Everyone Is Talking About</h1>
+          <p>
+            Build a simple glow-focused routine with hydrating, skin-smoothing, and radiance-boosting favorites inspired by today’s most popular Korean beauty trends.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop-now" class="btn btn-primary">See Top Product Picks</a>
+            <a href="#how-it-works" class="btn btn-secondary">Why People Love K-Beauty</a>
+          </div>
+          <div class="trust-row">
+            <span>✔ Glow-focused routine</span>
+            <span>✔ Beginner-friendly picks</span>
+            <span>✔ Easy to customize</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="image">
+            Replace this area with your hero image:<br />
+            glowing skin / skincare flat lay / serum + moisturizer visual
+          </div>
+          <div class="note">
+            Tip: Add a high-quality image of dewy skin, a Korean skincare shelf, or a clean flat lay of toner, essence, serum, and SPF for best conversions.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title">Why So Many Shoppers Are Switching to Korean Skincare</h2>
+        <p class="section-subtitle">
+          K-beauty routines are known for lightweight textures, layering hydration, and products designed to leave skin looking smoother, fresher, and more radiant.
+        </p>
+        <div class="story">
+          <div class="card">
+            <h3>Simple Routine, Visible Glow</h3>
+            <p>
+              Many people start with just a few basics: cleanser, essence, serum, moisturizer, and sunscreen. The goal is to support skin hydration and improve the look of texture over time.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Beauty Trends That Keep Going Viral</h3>
+            <p>
+              From glass skin to barrier care, Korean skincare continues to lead beauty trends thanks to elegant formulas, skin-first ingredients, and routines that feel luxurious without being complicated.
+            </p>
+          </div>
+        </div>
+        <div class="benefits">
+          <div class="benefit"><strong>Hydration</strong><span>Layer moisture without a heavy feel.</span></div>
+          <div class="benefit"><strong>Radiance</strong><span>Support a brighter, more refreshed look.</span></div>
+          <div class="benefit"><strong>Texture</strong><span>Help skin appear smoother and softer.</span></div>
+          <div class="benefit"><strong>Routine</strong><span>Mix and match products that fit your goals.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="top-picks">
+      <div class="container">
+        <h2 class="section-title">Top K-Beauty Picks to Build Your Glow Routine</h2>
+        <p class="section-subtitle">
+          Use these featured product blocks for your affiliate offers. Just replace the sample links below with your actual affiliate URLs.
+        </p>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="product-image">Hydrating Essence / Toner Image</div>
+            <div class="product-content">
+              <span class="tag">Step 1 • Hydrate</span>
+              <h3>Glow Boost Essence</h3>
+              <p>
+                A lightweight first-layer product designed to help skin feel refreshed and ready for the rest of your routine.
+              </p>
+              <ul class="checklist">
+                <li>✔ Lightweight hydration</li>
+                <li>✔ Great for layering</li>
+                <li>✔ Smooth, dewy finish</li>
+              </ul>
+              <a class="btn btn-primary" href="YOUR_AFFILIATE_LINK_1" target="_blank" rel="nofollow sponsored noopener">Shop This Pick</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">Serum / Ampoule Image</div>
+            <div class="product-content">
+              <span class="tag">Step 2 • Target</span>
+              <h3>Skin Reset Serum</h3>
+              <p>
+                A concentrated serum pick for shoppers looking to improve the appearance of dullness, uneven-looking skin, or dryness.
+              </p>
+              <ul class="checklist">
+                <li>✔ Popular in glow routines</li>
+                <li>✔ Smooth-looking finish</li>
+                <li>✔ Easy day or night step</li>
+              </ul>
+              <a class="btn btn-primary" href="YOUR_AFFILIATE_LINK_2" target="_blank" rel="nofollow sponsored noopener">Get the Serum</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">Moisturizer / Cream Image</div>
+            <div class="product-content">
+              <span class="tag">Step 3 • Seal In Moisture</span>
+              <h3>Barrier Support Cream</h3>
+              <p>
+                A rich but elegant moisturizer pick that helps lock in hydration and leaves skin looking soft, calm, and healthy.
+              </p>
+              <ul class="checklist">
+                <li>✔ Soft, cushiony finish</li>
+                <li>✔ Comfortable daily wear</li>
+                <li>✔ Great final skincare step</li>
+              </ul>
+              <a class="btn btn-primary" href="YOUR_AFFILIATE_LINK_3" target="_blank" rel="nofollow sponsored noopener">Shop the Cream</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container results">
+        <div class="card">
+          <h2 style="margin-top:0;">What People Want From a K-Beauty Routine</h2>
+          <p class="quote">“I wanted my skin to look more hydrated, more even, and less tired without using a complicated routine.”</p>
+          <p>
+            That’s why glow-focused K-beauty products remain so popular. They make it easier to create a routine that feels approachable while still looking polished and premium.
+          </p>
+          <a href="#shop-now" class="btn btn-primary">Start Your Routine</a>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Routine Builder</h3>
+          <ul class="checklist">
+            <li>✔ Cleanser</li>
+            <li>✔ Hydrating toner or essence</li>
+            <li>✔ Targeted serum</li>
+            <li>✔ Moisturizer</li>
+            <li>✔ SPF for daytime</li>
+          </ul>
+          <p style="margin-bottom:0;color:var(--muted);">
+            Keep your page focused on a simple routine that shoppers can understand at a glance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2 class="section-title">Why Shoppers Love This Style of Routine</h2>
+        <p class="section-subtitle">
+          Social-proof style content can help improve click-through rate. Customize the review text below to match your brand voice.
+        </p>
+        <div class="review-grid">
+          <div class="card review">
+            <p>“I love how easy this routine feels. The products layer well and make my skin look more refreshed.”</p>
+            <small>— Beauty shopper</small>
+          </div>
+          <div class="card review">
+            <p>“This is the kind of skincare page I wish I found sooner. Simple, clean, and easy to shop.”</p>
+            <small>— Skincare enthusiast</small>
+          </div>
+          <div class="card review">
+            <p>“The glow-focused picks made it easier to choose products without feeling overwhelmed.”</p>
+            <small>— New K-beauty customer</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop-now">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 style="margin-top:0; font-size: clamp(1.8rem, 4vw, 3rem);">Ready to Explore Today’s Most Popular K-Beauty Picks?</h2>
+          <p style="max-width:760px; margin: 0 auto 22px; color: var(--muted); font-size: 1.05rem;">
+            Click below to browse your featured skincare offers and build a routine designed for hydration, radiance, and smoother-looking skin.
+          </p>
+          <a href="YOUR_MAIN_AFFILIATE_LINK" class="btn btn-primary" target="_blank" rel="nofollow sponsored noopener">Shop Featured K-Beauty Offers</a>
+          <div class="note" style="max-width:760px; margin-left:auto; margin-right:auto; text-align:left;">
+            <strong>Before publishing:</strong><br />
+            1. Replace <code>YOUR_MAIN_AFFILIATE_LINK</code> and the 3 product links with your real affiliate URLs.<br />
+            2. Swap in product images or brand-approved creatives.<br />
+            3. Update product names to match the exact offers you want to promote.<br />
+            4. Add your affiliate disclosure and privacy policy links before going live.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Korean Glow Secrets</strong><br />
+        Curated K-beauty inspiration and glow-focused product picks.
+      </div>
+      <div>
+        <a href="#">Affiliate Disclosure</a> ·
+        <a href="#">Privacy Policy</a> ·
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
